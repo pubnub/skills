@@ -8,14 +8,14 @@ One JavaScript publisher is enough here. Pull other-language constructors via **
 import PubNub from 'pubnub';
 
 const pubnub = new PubNub({
-  publishKey: process.env.PUBNUB_PUBLISH_KEY,
-  subscribeKey: process.env.PUBNUB_SUBSCRIBE_KEY,
-  secretKey: process.env.PUBNUB_SECRET_KEY, // Server-side only
+  publishKey: 'YOUR_PUBLISH_KEY',
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
+  secretKey: 'YOUR_SECRET_KEY', // Server-side only. Load from a secret store.
   userId: 'score-ingestion-service'
 });
 ```
 
-Clients should omit `secretKey`, set `restore: true`, and treat themselves as subscribe-only.
+Load the real keys from environment variables or a secrets manager at runtime; never put them in source code. Clients should omit `secretKey`, set `restore: true`, and treat themselves as subscribe-only.
 
 ## Channel Hierarchy
 

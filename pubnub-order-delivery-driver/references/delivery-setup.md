@@ -46,14 +46,14 @@ pubnub.subscribe({
 
 ### Driver App Initialization
 
-The driver app needs publish and subscribe permissions. Set a unique `userId` tied to the driver's identity.
+The driver app needs publish and subscribe permissions. Set a unique `userId` tied to the driver's identity. Load the real keys from environment variables or a secrets manager at build or run time; never put them in source code.
 
 ```javascript
 import PubNub from 'pubnub';
 
 const pubnub = new PubNub({
-  publishKey: process.env.PUBNUB_PUBLISH_KEY,
-  subscribeKey: process.env.PUBNUB_SUBSCRIBE_KEY,
+  publishKey: 'YOUR_PUBLISH_KEY',
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
   userId: `driver-${driverProfile.id}`,
   restore: true,
   autoNetworkDetection: true,
@@ -76,7 +76,7 @@ Customers only need subscribe access. They subscribe to their specific order cha
 
 ```javascript
 const pubnub = new PubNub({
-  subscribeKey: process.env.PUBNUB_SUBSCRIBE_KEY,
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
   userId: `customer-${customerId}`,
   restore: true,
   autoNetworkDetection: true

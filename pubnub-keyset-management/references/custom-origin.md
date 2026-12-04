@@ -57,8 +57,8 @@ JavaScript example:
 
 ```javascript
 const pubnub = new PubNub({
-  publishKey: process.env.PN_PUBLISH_KEY,
-  subscribeKey: process.env.PN_SUBSCRIBE_KEY,
+  publishKey: 'YOUR_PUBLISH_KEY',
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
   userId: getCurrentUserId(),
   origin: 'realtime.yourcompany.com',
   ssl: true,

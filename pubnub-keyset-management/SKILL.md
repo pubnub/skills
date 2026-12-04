@@ -73,9 +73,9 @@ A PubNub **App** is a logical container that holds one or more **Keysets**. Each
 ```javascript
 const PubNub = require('pubnub');
 const pubnub = new PubNub({
-  publishKey: process.env.PN_PUBLISH_KEY,
-  subscribeKey: process.env.PN_SUBSCRIBE_KEY,
-  secretKey: process.env.PN_SECRET_KEY,
+  publishKey: 'YOUR_PUBLISH_KEY',
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
+  secretKey: 'YOUR_SECRET_KEY', // Server-side only. Load from a secret store.
   userId: 'server-instance-' + os.hostname()
 });
 ```

@@ -90,39 +90,29 @@ Drift between staging and prod add-on configuration is a common cause of "works 
 
 ## Loading Keys at Runtime
 
+Load each key from an environment variable or a secrets manager at runtime, using the per-environment names above, and fail startup when a required name is missing. The snippets use placeholders. Never put the real values in source code.
+
 ### Server (Node.js example)
 
 ```javascript
 const PubNub = require('pubnub');
 
-function getEnvOrThrow(name) {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(`Missing required env var: ${name}`);
-  }
-  return value;
-}
-
-const env = process.env.NODE_ENV || 'dev';
-const prefix = `ACME_CHAT_${env.toUpperCase()}`;
-
 const pubnub = new PubNub({
-  publishKey:   getEnvOrThrow(`${prefix}_PUBLISH_KEY`),
-  subscribeKey: getEnvOrThrow(`${prefix}_SUBSCRIBE_KEY`),
-  secretKey:    getEnvOrThrow(`${prefix}_SECRET_KEY`),
+  publishKey:   'YOUR_PUBLISH_KEY',
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
+  secretKey:    'YOUR_SECRET_KEY', // Server-side only. Load from a secret store.
   userId: 'server-' + require('os').hostname(),
 });
 ```
 
 ### Client
 
-Clients never see the secret key. Inject only publish + subscribe keys at build time, scoped to environment:
+Clients never see the secret key. Inject only publish and subscribe keys at build time, scoped to the environment, from the build tool's environment variables rather than from source code:
 
 ```javascript
-const env = process.env.REACT_APP_ENV;
 export const pubnubConfig = {
-  publishKey:   process.env.REACT_APP_PN_PUBLISH_KEY,
-  subscribeKey: process.env.REACT_APP_PN_SUBSCRIBE_KEY,
+  publishKey:   'YOUR_PUBLISH_KEY',
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
   userId:       getCurrentUserId(),
 };
 ```

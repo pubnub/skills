@@ -85,10 +85,12 @@ Expiration plus 3-key support means you can have a clean handoff between old and
 
 ## Using the Key in Code
 
+Replace `YOUR_ILLUMINATE_API_KEY` with a value your app loads from an environment variable or a secrets manager at runtime. Never put the real key in source code.
+
 ```bash
 # Bash / curl
 curl -X GET https://admin-api.pubnub.com/v2/illuminate/business-objects \
-  -H "Authorization: $ILLUMINATE_API_KEY" \
+  -H "Authorization: YOUR_ILLUMINATE_API_KEY" \
   -H "PubNub-Version: 2026-02-09"
 ```
 
@@ -97,7 +99,7 @@ curl -X GET https://admin-api.pubnub.com/v2/illuminate/business-objects \
 const response = await fetch('https://admin-api.pubnub.com/v2/illuminate/business-objects', {
   method: 'GET',
   headers: {
-    'Authorization': process.env.ILLUMINATE_API_KEY,
+    'Authorization': 'YOUR_ILLUMINATE_API_KEY',
     'PubNub-Version': '2026-02-09'
   }
 });
@@ -105,11 +107,11 @@ const response = await fetch('https://admin-api.pubnub.com/v2/illuminate/busines
 
 ```python
 # Python
-import os, requests
+import requests
 r = requests.get(
     'https://admin-api.pubnub.com/v2/illuminate/business-objects',
     headers={
-        'Authorization': os.environ['ILLUMINATE_API_KEY'],
+        'Authorization': 'YOUR_ILLUMINATE_API_KEY',
         'PubNub-Version': '2026-02-09'
     }
 )

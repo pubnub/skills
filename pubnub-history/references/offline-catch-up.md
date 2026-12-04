@@ -24,11 +24,13 @@ This works invisibly. **You don't need to write any code for it.** It's controll
 
 ```javascript
 const pubnub = new PubNub({
-  subscribeKey: process.env.PN_SUBSCRIBE_KEY,
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
   userId: 'user-123',
   restore: true
 });
 ```
+
+Load the real subscribe key from an environment variable or a secrets manager; never put it in source code.
 
 ## Disabling Auto Catch-up: `restore: false`
 
@@ -40,7 +42,7 @@ When you want subscribers to receive *only* messages from "now" forward (no repl
 
 ```javascript
 const pubnub = new PubNub({
-  subscribeKey: process.env.PN_SUBSCRIBE_KEY,
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
   userId: 'user-123',
   restore: false   // start fresh on every (re)connect
 });
