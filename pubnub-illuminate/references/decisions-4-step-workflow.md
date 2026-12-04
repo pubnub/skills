@@ -106,7 +106,7 @@ Include all `inputFields`, `outputFields`, and `actions` **without `id` fields**
 
 ```bash
 curl -X POST https://admin-api.pubnub.com/v2/illuminate/decisions \
-  -H "Authorization: $ILLUMINATE_API_KEY" \
+  -H "Authorization: YOUR_ILLUMINATE_API_KEY" \
   -H "PubNub-Version: 2026-02-09" \
   -H "Content-Type: application/json" \
   -d '{
@@ -152,7 +152,7 @@ The response contains the auto-generated `id` for every `inputFields[*]`, `outpu
 
 ```bash
 curl -X PUT https://admin-api.pubnub.com/v2/illuminate/decisions/<decision-id> \
-  -H "Authorization: $ILLUMINATE_API_KEY" \
+  -H "Authorization: YOUR_ILLUMINATE_API_KEY" \
   -H "PubNub-Version: 2026-02-09" \
   -H "Content-Type: application/json" \
   -d '{
@@ -181,7 +181,7 @@ curl -X PUT https://admin-api.pubnub.com/v2/illuminate/decisions/<decision-id> \
 
 ```bash
 curl -X PUT https://admin-api.pubnub.com/v2/illuminate/decisions/<decision-id> \
-  -H "Authorization: $ILLUMINATE_API_KEY" \
+  -H "Authorization: YOUR_ILLUMINATE_API_KEY" \
   -H "PubNub-Version: 2026-02-09" \
   -H "Content-Type: application/json" \
   -d '{ ...full body..., "enabled": true }'

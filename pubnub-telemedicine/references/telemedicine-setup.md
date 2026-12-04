@@ -10,11 +10,11 @@ PHI channels must use CryptoModule. Keep one JS shape here; retrieve Python/Swif
 import PubNub from 'pubnub';
 
 const pubnub = new PubNub({
-  publishKey: process.env.PUBNUB_PUBLISH_KEY,
-  subscribeKey: process.env.PUBNUB_SUBSCRIBE_KEY,
+  publishKey: 'YOUR_PUBLISH_KEY',
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
   userId: authenticatedUser.id,
   cryptoModule: PubNub.CryptoModule.aesCbcCryptoModule({
-    cipherKey: process.env.PUBNUB_CIPHER_KEY
+    cipherKey: 'YOUR_CIPHER_KEY'
   }),
   ssl: true,
   logVerbosity: false,
@@ -23,7 +23,7 @@ const pubnub = new PubNub({
 });
 ```
 
-Never hardcode cipher keys. Rotate keys with a dual-read window as described in the encryption skill — do not duplicate a KMS tutorial here.
+Never hardcode cipher keys or any other PubNub key; load them from environment variables or a secrets manager at runtime. Rotate keys with a dual-read window as described in the encryption skill — do not duplicate a KMS tutorial here.
 
 ## Access Manager Configuration
 
@@ -37,9 +37,9 @@ The token server runs on your backend and issues scoped, time-limited tokens aft
 import PubNub from 'pubnub';
 
 const pubnubAdmin = new PubNub({
-  publishKey: process.env.PUBNUB_PUBLISH_KEY,
-  subscribeKey: process.env.PUBNUB_SUBSCRIBE_KEY,
-  secretKey: process.env.PUBNUB_SECRET_KEY,
+  publishKey: 'YOUR_PUBLISH_KEY',
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
+  secretKey: 'YOUR_SECRET_KEY', // Server-side only. Load from a secret store.
   userId: 'telemedicine-server'
 });
 

@@ -30,14 +30,16 @@ Use all three for defense in depth on sensitive channels.
 
 ```javascript
 const pubnub = new PubNub({
-  publishKey: process.env.PN_PUBLISH_KEY,
-  subscribeKey: process.env.PN_SUBSCRIBE_KEY,
+  publishKey: 'YOUR_PUBLISH_KEY',
+  subscribeKey: 'YOUR_SUBSCRIBE_KEY',
   userId: persistentUserId,
   cryptoModule: PubNub.CryptoModule.aesCbcCryptoModule({
-    cipherKey: process.env.PN_CIPHER_KEY // AES-256-CBC
+    cipherKey: 'YOUR_CIPHER_KEY' // AES-256-CBC
   })
 });
 ```
+
+Load the real keys from environment variables or a secrets manager at runtime; never put them in source code.
 
 Retrieve the current CryptoModule constructor for Python, Swift, and Kotlin via **`get_sdk_documentation`** (`feature: encryption`) — do not copy the JavaScript shape into other SDKs.
 

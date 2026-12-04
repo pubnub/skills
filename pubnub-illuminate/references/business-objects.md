@@ -40,7 +40,7 @@ Include at least one [subscribe key](../../pubnub-keyset-management/references/k
 
 ```bash
 curl -X POST https://admin-api.pubnub.com/v2/illuminate/business-objects \
-  -H "Authorization: $ILLUMINATE_API_KEY" \
+  -H "Authorization: YOUR_ILLUMINATE_API_KEY" \
   -H "PubNub-Version: 2026-02-09" \
   -H "Content-Type: application/json" \
   -d '{
@@ -97,7 +97,7 @@ The response contains the auto-generated `id` for the Business Object and for ea
 
 ```bash
 curl -X PUT https://admin-api.pubnub.com/v2/illuminate/business-objects/<bo-id> \
-  -H "Authorization: $ILLUMINATE_API_KEY" \
+  -H "Authorization: YOUR_ILLUMINATE_API_KEY" \
   -H "PubNub-Version: 2026-02-09" \
   -H "Content-Type: application/json" \
   -d '{ ... full body with isActive: true ... }'
