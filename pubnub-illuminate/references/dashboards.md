@@ -42,7 +42,7 @@ Other values are rejected.
 
 ```bash
 curl -X POST https://admin-api.pubnub.com/v2/illuminate/dashboards \
-  -H "Authorization: $ILLUMINATE_API_KEY" \
+  -H "Authorization: YOUR_ILLUMINATE_API_KEY" \
   -H "PubNub-Version: 2026-02-09" \
   -H "Content-Type: application/json" \
   -d '{
@@ -81,12 +81,12 @@ curl -X POST https://admin-api.pubnub.com/v2/illuminate/dashboards \
 ```bash
 # Read the current dashboard first
 curl -X GET https://admin-api.pubnub.com/v2/illuminate/dashboards/<dashboard-id> \
-  -H "Authorization: $ILLUMINATE_API_KEY" \
+  -H "Authorization: YOUR_ILLUMINATE_API_KEY" \
   -H "PubNub-Version: 2026-02-09"
 
 # Then PUT the FULL body, with the existing chart ids preserved + the new chart appended
 curl -X PUT https://admin-api.pubnub.com/v2/illuminate/dashboards/<dashboard-id> \
-  -H "Authorization: $ILLUMINATE_API_KEY" \
+  -H "Authorization: YOUR_ILLUMINATE_API_KEY" \
   -H "PubNub-Version: 2026-02-09" \
   -H "Content-Type: application/json" \
   -d '{
@@ -141,7 +141,7 @@ Deleting a Dashboard removes only the visualization. Underlying Metrics and Deci
 
 ```bash
 curl -X DELETE https://admin-api.pubnub.com/v2/illuminate/dashboards/<dashboard-id> \
-  -H "Authorization: $ILLUMINATE_API_KEY" \
+  -H "Authorization: YOUR_ILLUMINATE_API_KEY" \
   -H "PubNub-Version: 2026-02-09"
 ```
 

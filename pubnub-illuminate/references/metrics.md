@@ -51,7 +51,7 @@ A `COUNT` metric has only dimensions (it's counting matching rows per dimension 
 
 ```bash
 curl -X POST https://admin-api.pubnub.com/v2/illuminate/metrics \
-  -H "Authorization: $ILLUMINATE_API_KEY" \
+  -H "Authorization: YOUR_ILLUMINATE_API_KEY" \
   -H "PubNub-Version: 2026-02-09" \
   -H "Content-Type: application/json" \
   -d '{
