@@ -39,7 +39,7 @@ const pubnub = new PubNub({
 });
 ```
 
-Load the real keys from environment variables or a secrets manager at runtime; never put them in source code.
+The snippet uses YOUR_PUBLISH_KEY, YOUR_SUBSCRIBE_KEY, and YOUR_CIPHER_KEY. Do not put real keys in source code.
 
 Retrieve the current CryptoModule constructor for Python, Swift, and Kotlin via **`get_sdk_documentation`** (`feature: encryption`) — do not copy the JavaScript shape into other SDKs.
 

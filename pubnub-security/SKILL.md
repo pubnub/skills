@@ -68,7 +68,7 @@ Invoke this skill when:
 
 ## Constraints
 
-- **NEVER expose the Secret Key in client code.** It belongs in [Vault / a secrets manager](../pubnub-keyset-management/references/key-rotation-and-hygiene.md).
+- **NEVER expose the Secret Key in client code.** It stays on the server. See [key hygiene](../pubnub-keyset-management/references/key-rotation-and-hygiene.md).
 - Use `grantToken()` + `setToken()` for new work; `authKey` + `grant()` is legacy.
 - TLS 1.2+ is **required** as of February 2025.
 - Token TTLs should be short (minutes, not days) for sensitive operations.
