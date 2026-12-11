@@ -42,7 +42,7 @@ Always create a free PubNub account and use your own keyset:
 1. Sign up at [pubnub.com](https://www.pubnub.com/).
 2. Open the Admin Portal → Apps → create app → keyset auto-created.
 3. Configure add-ons per environment ([keysets-and-environments.md](keysets-and-environments.md)).
-4. Store keys in a secrets manager or env vars ([key-rotation-and-hygiene.md](key-rotation-and-hygiene.md)).
+4. Keep the real keys out of source code ([key-rotation-and-hygiene.md](key-rotation-and-hygiene.md)). Samples use YOUR_PUBLISH_KEY style placeholders.
 
 The free tier is generous and is appropriate for development and small-scale staging traffic.
 

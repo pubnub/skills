@@ -46,7 +46,7 @@ pubnub.subscribe({
 
 ### Driver App Initialization
 
-The driver app needs publish and subscribe permissions. Set a unique `userId` tied to the driver's identity. Load the real keys from environment variables or a secrets manager at build or run time; never put them in source code.
+The driver app needs publish and subscribe permissions. Set a unique `userId` tied to the driver's identity. The snippet uses YOUR_PUBLISH_KEY and YOUR_SUBSCRIBE_KEY. Do not put real keys in source code.
 
 ```javascript
 import PubNub from 'pubnub';

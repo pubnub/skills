@@ -10,12 +10,12 @@ import PubNub from 'pubnub';
 const pubnub = new PubNub({
   publishKey: 'YOUR_PUBLISH_KEY',
   subscribeKey: 'YOUR_SUBSCRIBE_KEY',
-  secretKey: 'YOUR_SECRET_KEY', // Server-side only. Load from a secret store.
+  secretKey: 'YOUR_SECRET_KEY', // Server-side only. Placeholder, not a real key.
   userId: 'score-ingestion-service'
 });
 ```
 
-Load the real keys from environment variables or a secrets manager at runtime; never put them in source code. Clients should omit `secretKey`, set `restore: true`, and treat themselves as subscribe-only.
+The snippet uses YOUR_PUBLISH_KEY, YOUR_SUBSCRIBE_KEY, and YOUR_SECRET_KEY. Do not put real keys in source code. Clients should omit `secretKey`, set `restore: true`, and treat themselves as subscribe-only.
 
 ## Channel Hierarchy
 

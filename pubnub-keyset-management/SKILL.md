@@ -36,7 +36,7 @@ Invoke this skill when:
 
 1. **Map environments to keysets**: one keyset per environment (dev / staging / prod). Never share.
 2. **Identify the three key types**: publish (client-safe), subscribe (client-safe), secret (server-only).
-3. **Lock keys out of source control**: secrets manager or env vars only.
+3. **Lock keys out of source control**: samples use YOUR_PUBLISH_KEY style placeholders. Do not commit a real key.
 4. **Plan rotation**: schedule and document rotation cadence and owner.
 5. **Decide on custom origin**: only for paid plans, only when branding or routing demands it.
 6. **Avoid demo keys**: for anything that isn't a copy-paste sample on the PubNub website.
@@ -75,7 +75,7 @@ const PubNub = require('pubnub');
 const pubnub = new PubNub({
   publishKey: 'YOUR_PUBLISH_KEY',
   subscribeKey: 'YOUR_SUBSCRIBE_KEY',
-  secretKey: 'YOUR_SECRET_KEY', // Server-side only. Load from a secret store.
+  secretKey: 'YOUR_SECRET_KEY', // Server-side only. Placeholder, not a real key.
   userId: 'server-instance-' + os.hostname()
 });
 ```
@@ -87,7 +87,7 @@ For client SDK initialization, see the canonical owner: [pubnub-app-developer/SK
 ## Constraints
 
 - **Never expose the secret key in client-side code.** It belongs only on servers and only in environments that mint Access Manager tokens.
-- **Never commit any key to source control.** Use a secrets manager (AWS Secrets Manager, Vault, Doppler, etc.) or per-environment env vars.
+- **Never commit any key to source control.** Samples use YOUR_PUBLISH_KEY, YOUR_SUBSCRIBE_KEY, and YOUR_SECRET_KEY.
 - **One keyset per environment.** Mixing dev and prod data through a shared keyset is the most common preventable incident.
 - **Demo keys are public.** Never use them outside copy-paste sample code on the PubNub website.
 - **Custom origin requires PubNub Support coordination.** It is not self-service and is paid-plan only.

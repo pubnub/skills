@@ -59,7 +59,7 @@ Why:
 
 ### Naming Convention
 
-Pick a convention and apply it everywhere — Admin Portal labels, env var names, secrets-manager paths, alerting tags:
+Pick a convention and apply it everywhere — Admin Portal labels and alerting tags. These are labels, not values to read from the machine:
 
 ```text
 ACME_CHAT_DEV_PUBLISH_KEY
@@ -88,9 +88,9 @@ Enable different add-ons in different environments based on need. Common pattern
 
 Drift between staging and prod add-on configuration is a common cause of "works in staging, fails in prod" incidents — pick a configuration parity rule and document it.
 
-## Loading Keys at Runtime
+## Placeholders in Samples
 
-Load each key from an environment variable or a secrets manager at runtime, using the per-environment names above, and fail startup when a required name is missing. The snippets use placeholders. Never put the real values in source code.
+Snippets below use YOUR_PUBLISH_KEY, YOUR_SUBSCRIBE_KEY, and YOUR_SECRET_KEY. Do not put real key values in source code, and do not read keys from the machine in these samples.
 
 ### Server (Node.js example)
 
@@ -100,14 +100,14 @@ const PubNub = require('pubnub');
 const pubnub = new PubNub({
   publishKey:   'YOUR_PUBLISH_KEY',
   subscribeKey: 'YOUR_SUBSCRIBE_KEY',
-  secretKey:    'YOUR_SECRET_KEY', // Server-side only. Load from a secret store.
+  secretKey:    'YOUR_SECRET_KEY', // Server-side only. Placeholder, not a real key.
   userId: 'server-' + require('os').hostname(),
 });
 ```
 
 ### Client
 
-Clients never see the secret key. Inject only publish and subscribe keys at build time, scoped to the environment, from the build tool's environment variables rather than from source code:
+Clients never see the secret key. The client snippet only includes publish and subscribe placeholders:
 
 ```javascript
 export const pubnubConfig = {
@@ -125,7 +125,7 @@ For the actual client SDK initialization patterns (listeners, error handling, us
 |---|---|---|
 | Single keyset shared across dev + prod | Test traffic reaches real users; cost mixing | One keyset per env |
 | Secret key in mobile app bundle | Anyone can extract it from the binary | Server-only secret key |
-| Hardcoded keys in source files | Leaks on first repo clone or CI log | Env vars + secrets manager |
+| Hardcoded keys in source files | Leaks on first repo clone or CI log | Placeholders in samples; real keys stay out of source |
 | Same keyset between two unrelated apps | Accidental subscribe to other app's channels | One App per product |
 | Reusing dev keys when shipping the demo to prod | Production runs with debug-tier limits | Separate prod keyset |
 | Rotating secret key without re-issuing tokens | All in-flight tokens immediately invalidated | Coordinate rotation, see [key-rotation-and-hygiene.md](key-rotation-and-hygiene.md) |

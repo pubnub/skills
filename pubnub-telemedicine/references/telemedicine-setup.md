@@ -23,7 +23,7 @@ const pubnub = new PubNub({
 });
 ```
 
-Never hardcode cipher keys or any other PubNub key; load them from environment variables or a secrets manager at runtime. Rotate keys with a dual-read window as described in the encryption skill — do not duplicate a KMS tutorial here.
+Never hardcode cipher keys or any other PubNub key. Samples use YOUR_CIPHER_KEY and YOUR_SECRET_KEY. Rotate keys with a dual-read window as described in the encryption skill.
 
 ## Access Manager Configuration
 
@@ -39,7 +39,7 @@ import PubNub from 'pubnub';
 const pubnubAdmin = new PubNub({
   publishKey: 'YOUR_PUBLISH_KEY',
   subscribeKey: 'YOUR_SUBSCRIBE_KEY',
-  secretKey: 'YOUR_SECRET_KEY', // Server-side only. Load from a secret store.
+  secretKey: 'YOUR_SECRET_KEY', // Server-side only. Placeholder, not a real key.
   userId: 'telemedicine-server'
 });
 

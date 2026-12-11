@@ -52,49 +52,49 @@ JSONPath expressions reference these top-level fields.
 ### Common Patterns
 
 **Exact channel match:**
-```jsonpath
+```
 $.[?(@.channel == 'room-42')]
 ```
 
 **Channel name regex:**
-```jsonpath
+```
 $.[?(@.channel =~ /.*my_channel.*/i)]
 ```
 
 The `=~` operator + `/.../i` regex literal allows case-insensitive matching.
 
 **Field in message payload:**
-```jsonpath
+```
 $.[?(@.message['some_property'] == 'some_value')]
 ```
 
 **Nested field:**
-```jsonpath
+```
 $.[?(@.message.payload.text == 'hello')]
 ```
 
 **Field in message metadata (the `meta` param to publish):**
-```jsonpath
+```
 $.[?(@.meta.sensor in ['warn', 'alert'])]
 ```
 
 **Numeric comparison:**
-```jsonpath
+```
 $.[?(@.meta.sensor_reading > 25)]
 ```
 
 **Negation:**
-```jsonpath
+```
 $.[?(@.message.status != 'error')]
 ```
 
 **Combination (AND):**
-```jsonpath
+```
 $.[?(@.channel =~ /.*some_suffix/i && @.meta.sensor_reading > 25 && @.message.status != 'error')]
 ```
 
 **Combination (OR):**
-```jsonpath
+```
 $.[?(@.message.priority == 'high' || @.message.urgency == 'urgent')]
 ```
 
@@ -126,7 +126,7 @@ For the actual JSONPath evaluator semantics on PubNub, the canonical test is the
 
 If your messages carry a [`schema_version` field in the envelope](../../pubnub-reliability/references/schema-versioning.md), use it to scope the listener to a specific message format:
 
-```jsonpath
+```
 $.[?(@.message.schema_version == 2)]
 ```
 
@@ -136,31 +136,31 @@ This pairs naturally with version-coordinated rollouts.
 
 ### Only High-Priority Chat Messages
 
-```jsonpath
+```
 $.[?(@.channel =~ /^chat\./i && @.message.priority == 'high')]
 ```
 
 ### Only Telemetry Above a Threshold
 
-```jsonpath
+```
 $.[?(@.channel == 'sensors' && @.meta.reading > 80)]
 ```
 
 ### Only Messages from a Specific Bot
 
-```jsonpath
+```
 $.[?(@.uuid == 'bot-moderator-1')]
 ```
 
 ### Exclude Internal System Messages
 
-```jsonpath
+```
 $.[?(!(@.message.system == true))]
 ```
 
 ### Multi-Tenant: Only Tenant 42
 
-```jsonpath
+```
 $.[?(@.channel =~ /^t42\./i)]
 ```
 

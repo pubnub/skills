@@ -30,7 +30,7 @@ const pubnub = new PubNub({
 });
 ```
 
-Load the real subscribe key from an environment variable or a secrets manager; never put it in source code.
+The snippet uses YOUR_SUBSCRIBE_KEY. Do not put a real subscribe key in source code.
 
 ## Disabling Auto Catch-up: `restore: false`
 

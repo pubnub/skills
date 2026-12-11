@@ -29,10 +29,10 @@ The most common and least disruptive rotation. Follow this when:
 ### Procedure
 
 1. **Generate a new secret key** in the Admin Portal (a single keyset can have at most one active secret key at a time, so this immediately retires the old one — plan accordingly).
-2. **Update server secret store** with the new key. Restart server processes that hold the secret in memory.
+2. **Update the server that mints tokens** with the new key. Restart server processes that hold the secret in memory.
 3. **Re-grant outstanding Access Manager tokens** if your tokens are long-lived. Tokens issued by the old secret key remain valid until their TTL expires; new tokens require the new secret key.
 4. **Verify** by issuing a new token from the rotated server and confirming it works on a client.
-5. **Audit** secrets manager access logs to confirm no client is still using the old key.
+5. **Audit** server access logs to confirm no client is still using the old key.
 
 For the actual `grantToken()` mechanics, see [pubnub-security/references/access-manager.md](../../pubnub-security/references/access-manager.md).
 
@@ -65,7 +65,7 @@ Subscribe-key rotation is effectively a keyset migration because the subscribe k
 
 ## Secrets Storage
 
-Keep PubNub keys in a server-side secret store or CI-injected env vars. Never commit `pub-c-` / `sub-c-` / `sec-c-` values. A pre-commit grep on those prefixes is enough; if history already leaked a key, **rotate immediately** (subscribe-key leak = keyset migration above).
+Never commit `pub-c-` / `sub-c-` / `sec-c-` values. Samples in this plugin use YOUR_PUBLISH_KEY style placeholders and do not read keys from the machine. A pre-commit grep on those prefixes is enough; if history already leaked a key, **rotate immediately** (subscribe-key leak = keyset migration above).
 
 ## Rotation Cadence
 
