@@ -30,7 +30,7 @@ Both `Authorization` and `PubNub-Version` are required. Missing either returns `
 4. Add permission rows at the **Account** level. Select **Illuminate** as the resource with **Read & write** access.
 5. Click **Create**.
 6. Click **+ Generate API Key**. **Copy it immediately — it is shown only once.**
-7. Store in `ILLUMINATE_API_KEY` env var or in a secrets manager. Never commit to source control. See [pubnub-keyset-management/references/key-rotation-and-hygiene.md](../../pubnub-keyset-management/references/key-rotation-and-hygiene.md).
+7. Copy it into the host application. Samples use YOUR_ILLUMINATE_API_KEY. Never commit the real key to source control. See [pubnub-keyset-management/references/key-rotation-and-hygiene.md](../../pubnub-keyset-management/references/key-rotation-and-hygiene.md).
 
 ## Other Keys You Also Need
 
@@ -55,9 +55,9 @@ Create a **separate Service Integration per environment** (dev / staging / produ
 Pattern:
 
 ```
-Illuminate Automation - Dev        → ILLUMINATE_API_KEY_DEV
-Illuminate Automation - Staging    → ILLUMINATE_API_KEY_STAGING
-Illuminate Automation - Production → ILLUMINATE_API_KEY_PROD
+Illuminate Automation - Dev
+Illuminate Automation - Staging
+Illuminate Automation - Production
 ```
 
 See [pubnub-keyset-management/references/keysets-and-environments.md](../../pubnub-keyset-management/references/keysets-and-environments.md) for the broader environment-separation rule.
@@ -67,7 +67,7 @@ See [pubnub-keyset-management/references/keysets-and-environments.md](../../pubn
 A single Service Integration can have up to **three active API keys** simultaneously. This makes rotation zero-downtime:
 
 1. Generate a new API key (now you have 2 active).
-2. Roll the new key into your secrets manager.
+2. Roll the new key into the host application. Do not put it in source code.
 3. Wait for all callers to pick up the new key (deploy + cache TTL).
 4. Revoke the old key in the Admin Portal.
 
@@ -85,7 +85,7 @@ Expiration plus 3-key support means you can have a clean handoff between old and
 
 ## Using the Key in Code
 
-Replace `YOUR_ILLUMINATE_API_KEY` with a value your app loads from an environment variable or a secrets manager at runtime. Never put the real key in source code.
+Samples use YOUR_ILLUMINATE_API_KEY. Do not put the real key in source code, and do not read it from the machine.
 
 ```bash
 # Bash / curl

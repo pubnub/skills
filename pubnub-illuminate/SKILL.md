@@ -65,7 +65,7 @@ PubNub-Version: 2026-02-09
 Content-Type: application/json
 ```
 
-Get the API key from Service Integrations (see [references/service-integration-auth.md](references/service-integration-auth.md)). Store it in `ILLUMINATE_API_KEY` env var or your secrets manager — see [pubnub-keyset-management/references/key-rotation-and-hygiene.md](../pubnub-keyset-management/references/key-rotation-and-hygiene.md) for storage rules.
+Get the API key from Service Integrations (see [references/service-integration-auth.md](references/service-integration-auth.md)). Samples use YOUR_ILLUMINATE_API_KEY. Do not put the real key in source code. See [pubnub-keyset-management/references/key-rotation-and-hygiene.md](../pubnub-keyset-management/references/key-rotation-and-hygiene.md) for hygiene rules.
 
 ### Message Wrapping
 
