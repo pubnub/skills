@@ -129,7 +129,7 @@ export default async (request) => {
 
 Design notes:
 
-- **Use a per-message key.** `chain:${message_id}` (or `chain:${user_id}:${timetoken}`) avoids collisions across concurrent chains.
+- **Use a per-message key.** `chain:<message_id>` (or `chain:<user_id>:<timetoken>`) avoids collisions across concurrent chains.
 - **Use a short TTL.** Chain hops complete within seconds; a 1–5 minute TTL keeps KVStore tidy.
 - **Don't store secrets** in the chain stash — they should come from `vault` in each Function independently.
 - **Don't depend on TTL** for cleanup of large stashes — see [Quirk 6: KVStore TTL is Not Real-Time](db-triggers-and-runtime-quirks.md).

@@ -118,7 +118,7 @@ async function initializePatientSession(patientId, appointmentId) {
   const response = await fetch('/api/telemedicine/token', {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${authToken}`,
+      'Authorization': 'Bearer ' + authToken,
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({ patientId, appointmentId, role: 'patient' })
@@ -225,12 +225,14 @@ Persist audit logs beyond PubNub history with an After-Publish Function on `audi
 export default async (event) => {
   const message = event.message;
   const xhr = require('xhr');
+  const vault = require('vault');
 
+  const auditApiKey = await vault.get('YOUR_AUDIT_API_KEY');
   const response = await xhr.fetch('https://your-audit-api.example.com/audit-events', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${vault.get('YOUR_AUDIT_API_KEY')}`
+      'Authorization': 'Bearer ' + auditApiKey
     },
     body: JSON.stringify(message)
   });

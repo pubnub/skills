@@ -41,7 +41,7 @@ export default async (request) => {
 
     await xhr.fetch('https://db-writer.example.com/insert', {
       method: 'POST',
-      headers: { 'Authorization': `Bearer ${apiKey}` },
+      headers: { 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify(payload)
     });
 

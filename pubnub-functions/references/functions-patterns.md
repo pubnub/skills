@@ -111,7 +111,7 @@ export default async (request) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
+        'Authorization': 'Bearer ' + apiKey
       },
       body: JSON.stringify({ text })
     });
@@ -178,7 +178,7 @@ export default async (request) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${crmApiKey}`
+        'Authorization': 'Bearer ' + crmApiKey
       },
       body: JSON.stringify({
         event: 'order_placed',
@@ -287,7 +287,7 @@ export default async (event) => {
       }
     });
 
-    console.log(`Published results for ${Object.keys(results).length} items`);
+    console.log('Published results for ' + Object.keys(results).length + ' items');
     return event.ok();
   } catch (error) {
     console.error('Aggregation error:', error);

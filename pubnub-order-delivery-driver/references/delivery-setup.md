@@ -91,7 +91,7 @@ Use Access Manager to control who can publish and subscribe to which channels.
 async function grantCustomerAccess(orderId, driverId, customerToken) {
   const token = await pubnub.grantToken({
     ttl: 120,  // 2 hours
-    authorizedUuid: `customer-${customerToken}`,
+    authorizedUuid: 'customer-' + customerToken,
     resources: {
       channels: {
         [`order.${orderId}.status`]: { read: true },
