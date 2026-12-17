@@ -48,7 +48,7 @@ The free tier is generous and is appropriate for development and small-scale sta
 
 ## Detecting Demo Keys in Code
 
-If you suspect a sample or onboarding flow has demo keys baked in, scan for the published demo key prefixes that PubNub uses in their public examples. Replace them with env-var lookups before going beyond a copy-paste exercise.
+If you suspect a sample or onboarding flow has demo keys baked in, scan for the published demo key prefixes that PubNub uses in their public examples. Replace them with keys from your own keyset before going beyond a copy-paste exercise.
 
 ```bash
 git grep -E '(pub|sub)-c-[a-f0-9-]+' -- ':!docs/' ':!*.md'

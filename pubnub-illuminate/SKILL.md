@@ -60,7 +60,7 @@ All Illuminate calls go to the PubNub Admin API. Every request requires both hea
 ```http
 POST /v2/illuminate/business-objects HTTP/1.1
 Host: admin-api.pubnub.com
-Authorization: <ILLUMINATE_API_KEY>
+Authorization: YOUR_ILLUMINATE_API_KEY
 PubNub-Version: 2026-02-09
 Content-Type: application/json
 ```
