@@ -6,7 +6,7 @@ metadata:
   author: pubnub
   version: "0.1.0"
   domain: real-time
-  triggers: pubnub, illuminate, analytics, business object, metric, decision, query, dashboard, kpi, threshold, anomaly, spam detection, real-time analytics, automation, manage_illuminate, ILLUMINATE_API_KEY, admin-api.pubnub.com
+  triggers: pubnub, illuminate, analytics, business object, metric, decision, query, dashboard, kpi, threshold, anomaly, spam detection, real-time analytics, automation, manage_illuminate, admin-api.pubnub.com
   role: specialist
   scope: implementation
   output-format: code

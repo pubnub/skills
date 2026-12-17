@@ -59,18 +59,12 @@ Why:
 
 ### Naming Convention
 
-Pick a convention and apply it everywhere — Admin Portal labels and alerting tags. These are labels, not values to read from the machine:
+Pick a convention and apply it everywhere — Admin Portal labels and alerting tags. One label per keyset, built from the app and the environment:
 
 ```text
-ACME_CHAT_DEV_PUBLISH_KEY
-ACME_CHAT_DEV_SUBSCRIBE_KEY
-ACME_CHAT_DEV_SECRET_KEY
-ACME_CHAT_STAGING_PUBLISH_KEY
-ACME_CHAT_STAGING_SUBSCRIBE_KEY
-ACME_CHAT_STAGING_SECRET_KEY
-ACME_CHAT_PROD_PUBLISH_KEY
-ACME_CHAT_PROD_SUBSCRIBE_KEY
-ACME_CHAT_PROD_SECRET_KEY
+acme-chat-dev
+acme-chat-staging
+acme-chat-prod
 ```
 
 ### Per-Environment Add-on Configuration
