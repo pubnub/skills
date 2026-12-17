@@ -104,7 +104,7 @@ export default async (request) => {
     if (!text) return request.ok();
 
     // Get moderation API key
-    const apiKey = await vault.get('moderation_api_key');
+    const apiKey = await vault.get('YOUR_MODERATION_API_KEY');
 
     // Call moderation service
     const response = await xhr.fetch('https://api.moderation.example.com/check', {
@@ -156,7 +156,7 @@ export default async (request) => {
     const order = request.message;
 
     // Slack notification
-    const slackUrl = await vault.get('slack_webhook');
+    const slackUrl = await vault.get('YOUR_SLACK_WEBHOOK');
     await xhr.fetch(slackUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -173,7 +173,7 @@ export default async (request) => {
     });
 
     // CRM integration
-    const crmApiKey = await vault.get('crm_api_key');
+    const crmApiKey = await vault.get('YOUR_CRM_API_KEY');
     await xhr.fetch('https://api.crm.example.com/events', {
       method: 'POST',
       headers: {
@@ -359,7 +359,7 @@ export default async (request) => {
       return request.abort();
     }
 
-    const secret = await vault.get('jwt_secret');
+    const secret = await vault.get('YOUR_JWT_SECRET');
     const decoded = jwt.verify(token, secret);
 
     // Add user context to message

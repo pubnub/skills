@@ -30,7 +30,7 @@ export default async (request) => {
   const vault = require('vault');
 
   try {
-    const apiKey = await vault.get('db_writer_key');
+    const apiKey = await vault.get('YOUR_DB_WRITER_KEY');
     const payload = {
       channel: request.channels[0],
       message_id: request.message.id,
@@ -230,21 +230,21 @@ if (!vault || typeof vault.get !== 'function') {
   return request.abort();
 }
 
-const apiKey = await vault.get('API_KEY');
+const apiKey = await vault.get('YOUR_API_KEY');
 ```
 
-**B. "Not Found" despite the key being visible in the Portal.** If `vault.get('API_KEY')` returns `"Not Found"` (or `null`) but the key clearly exists in the Admin Portal's Secrets section, the Portal entry almost certainly contains **hidden characters** — trailing whitespace, zero-width characters, or copy-paste residue from a rich-text source. Re-create the key by typing it directly into the Portal field.
+**B. "Not Found" despite the key being visible in the Portal.** If `vault.get('YOUR_API_KEY')` returns `"Not Found"` (or `null`) but the key clearly exists in the Admin Portal's Secrets section, the Portal entry almost certainly contains **hidden characters** — trailing whitespace, zero-width characters, or copy-paste residue from a rich-text source. Re-create the key by typing it directly into the Portal field.
 
 **Caching tip.** Cache `vault.get(...)` results on `globalThis` to stay under the Vault module's per-execution budget (retrieve current cap via **`how_to`**):
 
 ```javascript
 export default async (request) => {
   if (!globalThis.__creds) globalThis.__creds = {};
-  if (!globalThis.__creds.API_KEY) {
+  if (!globalThis.__creds.YOUR_API_KEY) {
     const vault = require('vault');
-    globalThis.__creds.API_KEY = await vault.get('API_KEY');
+    globalThis.__creds.YOUR_API_KEY = await vault.get('YOUR_API_KEY');
   }
-  const apiKey = globalThis.__creds.API_KEY;
+  const apiKey = globalThis.__creds.YOUR_API_KEY;
   // ...
 };
 ```
