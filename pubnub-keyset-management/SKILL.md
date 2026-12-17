@@ -114,7 +114,7 @@ For Access Manager grants themselves (which require the secret key), see [pubnub
 
 When providing implementations:
 1. Always state which environment the keys are for (dev/staging/prod).
-2. Show env-var or secrets-manager retrieval, never inline literals.
+2. Use YOUR_PUBLISH_KEY style placeholders for keys, never real key values.
 3. Explicitly call out that the secret key must not appear in the client snippet.
 4. Note which add-ons need to be enabled in the Admin Portal for the snippet to work.
 5. If asked about keys for a sample, default to recommending the user create their own free keyset rather than using demo keys.

@@ -73,7 +73,7 @@ Invoke this skill when:
 - Per-module caps are **configurable on request via PubNub Support** — confirm current ceilings with **`how_to`** or Functions docs.
 - Prefer `async`/`await`; Promise chains are acceptable when **returned** from the handler.
 - Always wrap logic in `try`/`catch` and ensure every code path returns the trigger's completion call (`request.ok()` / `request.abort()` / `response.send()`).
-- Use `vault` for secrets, never hardcode. Guard `vault.get(...)` against the module being unavailable ([Quirk 10](references/db-triggers-and-runtime-quirks.md)).
+- Use `vault` for secrets, never hardcode. Samples pass placeholder names such as `YOUR_API_KEY`: that is the name of the Vault entry, never the secret value. Guard `vault.get(...)` against the module being unavailable ([Quirk 10](references/db-triggers-and-runtime-quirks.md)).
 - **Channel-trigger wildcards** must end with `.*`, max two literal segments before the wildcard (Before/After Publish). **On Request URI routing** uses different rules — see [functions-basics.md](references/functions-basics.md).
 - **Bundling/transpiling**: keep all Functions built-ins externalized, default-export as the first statement, `require()` calls inside the handler, and no `__require` / `Dynamic require of` shims in the final bundle. See [bundling-and-typescript.md](references/bundling-and-typescript.md).
 - Cold start can add latency; structure logic to be idempotent so retries are safe (see [idempotent publish](../pubnub-reliability/references/idempotent-publish.md)).

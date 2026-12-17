@@ -230,7 +230,7 @@ export default async (event) => {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${vault.get('AUDIT_API_KEY')}`
+      'Authorization': `Bearer ${vault.get('YOUR_AUDIT_API_KEY')}`
     },
     body: JSON.stringify(message)
   });

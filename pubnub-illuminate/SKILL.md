@@ -6,7 +6,7 @@ metadata:
   author: pubnub
   version: "0.1.0"
   domain: real-time
-  triggers: pubnub, illuminate, analytics, business object, metric, decision, query, dashboard, kpi, threshold, anomaly, spam detection, real-time analytics, automation, manage_illuminate, ILLUMINATE_API_KEY, admin-api.pubnub.com
+  triggers: pubnub, illuminate, analytics, business object, metric, decision, query, dashboard, kpi, threshold, anomaly, spam detection, real-time analytics, automation, manage_illuminate, admin-api.pubnub.com
   role: specialist
   scope: implementation
   output-format: code
@@ -60,7 +60,7 @@ All Illuminate calls go to the PubNub Admin API. Every request requires both hea
 ```http
 POST /v2/illuminate/business-objects HTTP/1.1
 Host: admin-api.pubnub.com
-Authorization: <ILLUMINATE_API_KEY>
+Authorization: YOUR_ILLUMINATE_API_KEY
 PubNub-Version: 2026-02-09
 Content-Type: application/json
 ```

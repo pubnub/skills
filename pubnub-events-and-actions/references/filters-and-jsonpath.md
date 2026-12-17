@@ -90,12 +90,12 @@ $.[?(@.message.status != 'error')]
 
 **Combination (AND):**
 ```
-$.[?(@.channel =~ /.*some_suffix/i && @.meta.sensor_reading > 25 && @.message.status != 'error')]
+$.[?(@.channel =~ /.*some_suffix/i && (@.meta.sensor_reading > 25) && (@.message.status != 'error'))]
 ```
 
 **Combination (OR):**
 ```
-$.[?(@.message.priority == 'high' || @.message.urgency == 'urgent')]
+$.[?(@.message.priority == 'high' || (@.message.urgency == 'urgent'))]
 ```
 
 ### Operators Cheat Sheet
@@ -113,12 +113,7 @@ $.[?(@.message.priority == 'high' || @.message.urgency == 'urgent')]
 
 ### Test Your JSONPath Before Saving
 
-Use [http://jsonpath.com](http://jsonpath.com) or `jp.py` (Python `jsonpath-ng`) with a captured payload sample. **A wrong JSONPath silently drops events** — there is no error, the listener simply never triggers.
-
-```bash
-# Quick local test with jq if you have a sample payload
-cat sample.json | jq '. | select(.channel == "room-42")'
-```
+Use [jsonpath.com](https://jsonpath.com) with a captured payload sample. **A wrong JSONPath silently drops events** — there is no error, the listener simply never triggers.
 
 For the actual JSONPath evaluator semantics on PubNub, the canonical test is the live event flow itself.
 
@@ -137,13 +132,13 @@ This pairs naturally with version-coordinated rollouts.
 ### Only High-Priority Chat Messages
 
 ```
-$.[?(@.channel =~ /^chat\./i && @.message.priority == 'high')]
+$.[?(@.channel =~ /^chat\./i && (@.message.priority == 'high'))]
 ```
 
 ### Only Telemetry Above a Threshold
 
 ```
-$.[?(@.channel == 'sensors' && @.meta.reading > 80)]
+$.[?(@.channel == 'sensors' && (@.meta.reading > 80))]
 ```
 
 ### Only Messages from a Specific Bot

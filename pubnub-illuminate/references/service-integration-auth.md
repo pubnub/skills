@@ -15,7 +15,7 @@ Note that this is the PubNub Admin API, not the data plane. Subscribe and publis
 ## Required Headers (Every Request)
 
 ```http
-Authorization: <ILLUMINATE_API_KEY>
+Authorization: YOUR_ILLUMINATE_API_KEY
 PubNub-Version: 2026-02-09
 Content-Type: application/json   # for POST/PUT
 ```
